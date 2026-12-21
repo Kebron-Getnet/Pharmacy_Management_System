@@ -1,36 +1,334 @@
 
-from database import create_table
-from medicine import add_medicine, get_medicines, search_medicine
+import customtkinter as ctk
+from tkinter import ttk, messagebox
 
-# Create database table
-create_table()
-
-# Add a test medicine
-result = add_medicine(
-    "MED001",
-    "Paracetamol",
-    "Tablet",
-    "BTH001",
-    500,
-    2.50,
-    "2028-06-30",
-    "ABC Supplier"
+from supplier import (
+    add_supplier,
+    get_suppliers,
+    search_supplier,
+    update_supplier,
+    delete_supplier
 )
 
-print(result)
 
-# Display all medicines
-print("\nALL MEDICINES:")
+def create_supplier_page(parent):
 
-medicines = get_medicines()
+    page = ctk.CTkFrame(parent, fg_color="transparent")
+    page.grid(row=0, column=0, sticky="nsew", padx=15, pady=10)
 
-for medicine in medicines:
-    print(medicine)
+    page.grid_columnconfigure(0, weight=1)
+    page.grid_rowconfigure(4, weight=1)
 
-# Search for a medicine
-print("\nSEARCH RESULT:")
+    # Heading
+    title = ctk.CTkLabel(
+        page,
+        text="Supplier Management",
+        font=("Arial", 26, "bold")
+    )
+    title.grid(row=0, column=0, sticky="w", pady=10)
 
-results = search_medicine("Paracetamol")
+    # Form
+    form = ctk.CTkFrame(page)
+    form.grid(row=1, column=0, sticky="ew", pady=10)
 
-for medicine in results:
-    print(medicine)
+    form.grid_columnconfigure((1, 3), weight=1)
+
+    fields = [
+        "Supplier ID",
+        "Supplier Name",
+        "Phone",
+        "Email",
+        "Address"
+    ]
+
+    entries = {}
+
+    for i, field in enumerate(fields):
+
+        row = i // 2
+        col = (i % 2) * 2
+
+        ctk.CTkLabel(
+            form,
+            text=field
+        ).grid(row=row, column=col, padx=10, pady=10)
+
+        entry = ctk.CTkEntry(
+            form,
+            placeholder_text=f"Enter {field.lower()}"
+        )
+
+        entry.grid(
+            row=row,
+            column=col + 1,
+            padx=10,
+            pady=10,
+            sticky="ew"
+        )
+
+        entries[field] = entry
+
+    # Clear form
+    def clear_form():
+
+        for entry in entries.values():
+            entry.delete(0, "end")
+
+        table.selection_remove(table.selection())
+
+    # Display suppliers
+    def display_suppliers(records=None):
+
+        for item in table.get_children():
+            table.delete(item)
+
+        if records is None:
+            records = get_suppliers()
+
+        for supplier in records:
+            table.insert("", "end", values=supplier)
+
+    # Get form information
+    def get_form_data():
+
+        values = {
+            field: entry.get().strip()
+            for field, entry in entries.items()
+        }
+
+        required = [
+            "Supplier ID",
+            "Supplier Name",
+            "Phone",
+            "Address"
+        ]
+
+        if any(not values[field] for field in required):
+            messagebox.showwarning(
+                "Missing Information",
+                "Please fill in all required fields."
+            )
+            return None
+
+        return values
+
+    # Add supplier
+    def add_record():
+
+        values = get_form_data()
+
+        if values is None:
+            return
+
+        result = add_supplier(
+            values["Supplier ID"],
+            values["Supplier Name"],
+            values["Phone"],
+            values["Email"],
+            values["Address"]
+        )
+
+        if "successfully" in result:
+            messagebox.showinfo("Success", result)
+            display_suppliers()
+            clear_form()
+        else:
+            messagebox.showerror("Error", result)
+
+    # Select supplier
+    def select_record(event):
+
+        selected = table.selection()
+
+        if not selected:
+            return
+
+        record = table.item(selected[0], "values")
+
+        for field, value in zip(fields, record):
+            entries[field].delete(0, "end")
+            entries[field].insert(0, str(value))
+
+    # Update supplier
+    def update_record():
+
+        values = get_form_data()
+
+        if values is None:
+            return
+
+        selected = table.selection()
+
+        if not selected:
+            messagebox.showwarning(
+                "Selection Required",
+                "Select a supplier first."
+            )
+            return
+
+        supplier_id = table.item(selected[0], "values")[0]
+
+        if values["Supplier ID"] != supplier_id:
+            messagebox.showwarning(
+                "Invalid ID",
+                "Supplier ID cannot be changed."
+            )
+            return
+
+        result = update_supplier(
+            supplier_id,
+            values["Supplier Name"],
+            values["Phone"],
+            values["Email"],
+            values["Address"]
+        )
+
+        messagebox.showinfo("Result", result)
+
+        display_suppliers()
+        clear_form()
+
+    # Delete supplier
+    def delete_record():
+
+        selected = table.selection()
+
+        if not selected:
+            messagebox.showwarning(
+                "Selection Required",
+                "Select a supplier first."
+            )
+            return
+
+        supplier_id = table.item(selected[0], "values")[0]
+
+        confirm = messagebox.askyesno(
+            "Confirm Deletion",
+            f"Delete supplier {supplier_id}?"
+        )
+
+        if confirm:
+
+            result = delete_supplier(supplier_id)
+
+            messagebox.showinfo("Result", result)
+
+            display_suppliers()
+            clear_form()
+
+    # Search supplier
+    def search_record():
+
+        keyword = search_entry.get().strip()
+
+        if not keyword:
+            display_suppliers()
+            return
+
+        records = search_supplier(keyword)
+
+        display_suppliers(records)
+
+        if not records:
+            messagebox.showinfo(
+                "Search Result",
+                "No matching supplier found."
+            )
+
+    # Buttons
+    buttons = ctk.CTkFrame(page, fg_color="transparent")
+    buttons.grid(row=2, column=0, sticky="ew", pady=10)
+
+    ctk.CTkButton(
+        buttons,
+        text="Add Supplier",
+        command=add_record
+    ).pack(side="left", padx=5)
+
+    ctk.CTkButton(
+        buttons,
+        text="Update",
+        command=update_record
+    ).pack(side="left", padx=5)
+
+    ctk.CTkButton(
+        buttons,
+        text="Delete",
+        fg_color="#9B3030",
+        command=delete_record
+    ).pack(side="left", padx=5)
+
+    ctk.CTkButton(
+        buttons,
+        text="Clear",
+        command=clear_form
+    ).pack(side="left", padx=5)
+
+    # Search area
+    search_frame = ctk.CTkFrame(page, fg_color="transparent")
+    search_frame.grid(row=3, column=0, sticky="ew", pady=5)
+
+    search_frame.grid_columnconfigure(0, weight=1)
+
+    search_entry = ctk.CTkEntry(
+        search_frame,
+        placeholder_text="Search supplier by ID or name..."
+    )
+
+    search_entry.grid(row=0, column=0, sticky="ew", padx=5)
+
+    ctk.CTkButton(
+        search_frame,
+        text="Search",
+        command=search_record
+    ).grid(row=0, column=1, padx=5)
+
+    ctk.CTkButton(
+        search_frame,
+        text="Show All",
+        command=lambda: display_suppliers()
+    ).grid(row=0, column=2, padx=5)
+
+    # Supplier table
+    table_frame = ctk.CTkFrame(page)
+    table_frame.grid(row=4, column=0, sticky="nsew", pady=10)
+
+    table_frame.grid_columnconfigure(0, weight=1)
+    table_frame.grid_rowconfigure(0, weight=1)
+
+    columns = (
+        "ID",
+        "Name",
+        "Phone",
+        "Email",
+        "Address"
+    )
+
+    table = ttk.Treeview(
+        table_frame,
+        columns=columns,
+        show="headings"
+    )
+
+    for column in columns:
+        table.heading(column, text=column)
+        table.column(column, width=150, anchor="center")
+
+    table.grid(row=0, column=0, sticky="nsew")
+
+    scrollbar = ttk.Scrollbar(
+        table_frame,
+        orient="vertical",
+        command=table.yview
+    )
+
+    scrollbar.grid(row=0, column=1, sticky="ns")
+
+    table.configure(yscrollcommand=scrollbar.set)
+
+    table.bind(
+        "<<TreeviewSelect>>",
+        select_record
+    )
+
+    display_suppliers()
