@@ -1,7 +1,7 @@
 
 import sqlite3
 
-# Connect to the database
+# Connect to the d
 def connect_db():
     connection = sqlite3.connect("pharmacy.db")
     return connection
