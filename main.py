@@ -34,7 +34,7 @@ sidebar = ctk.CTkFrame(app, width=220, corner_radius=0)
 sidebar.grid(row=0, column=0, sticky="nsew")
 sidebar.grid_propagate(False)
 
-# Main content area
+# Main content 
 main_area = ctk.CTkFrame(app, corner_radius=0)
 main_area.grid(row=0, column=1, sticky="nsew", padx=10, pady=10)
 
