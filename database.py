@@ -1,17 +1,12 @@
 import sqlite3
-
-# Connect to the d
+#making a connection to the pharmacy SQLite database
 def connect_db():
     connection = sqlite3.connect("pharmacy.db")
     return connection
-
-
-# Create the medicines table
+#creating the medicine table to store medicine inventory info
 def create_table():
-
     connection = connect_db()
     cursor = connection.cursor()
-
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS medicines (
             medicine_id TEXT PRIMARY KEY,
@@ -21,11 +16,9 @@ def create_table():
             quantity INTEGER NOT NULL,
             unit_price REAL NOT NULL,
             expiry_date TEXT NOT NULL,
-            supplier TEXT NOT NULL
-        )
+            supplier TEXT NOT NULL   )
     """)
-
-    # Create sales table
+    #creating sales table to record medicine transactions
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS sales (
             sale_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,27 +27,20 @@ def create_table():
             quantity_sold INTEGER NOT NULL,
             unit_price REAL NOT NULL,
             total_price REAL NOT NULL,
-            sale_date TEXT NOT NULL
-        )
+            sale_date TEXT NOT NULL   )
     """)
-
-    # Create suppliers table
+    #creating suppliers table to store suppliers contact info
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS suppliers (
             supplier_id TEXT PRIMARY KEY,
             supplier_name TEXT NOT NULL,
             phone TEXT NOT NULL,
             email TEXT,
-            address TEXT NOT NULL
-        )
+            address TEXT NOT NULL )
     """)
-
     connection.commit()
     connection.close()
-
     print("Medicines table created successfully!")
-
-
-# Run the function
+#executing the database table creation function when the file runs
 if __name__ == "__main__":
     create_table()
