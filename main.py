@@ -2,7 +2,10 @@
 import customtkinter as ctk
 from datetime import datetime
 
-# Import existing database and page functions
+# ==================================
+# 1. IMPORT EXISTING PAGES
+# ==================================
+
 from database import create_table
 
 from medicine_page import create_medicine_page
@@ -13,21 +16,19 @@ from dashboard import create_dashboard_page
 
 
 # ==================================
-# 1. PHARMACARE COLORS
+# 2. PHARMACARE COLORS
 # ==================================
 
 DARK_GREEN = "#04574F"
 LIGHT_GREEN = "#159D8C"
 WHITE = "#FFFFFF"
-BACKGROUND = "#F3F4F6"
-DARK_TEXT = "#222222"
-GRAY="#777777"
-BLACK= "#000000"
-
+BACKGROUND = "#F3F6F5"
+DARK_TEXT = "#263238"
+GRAY = "#77817F"
 
 
 # ==================================
-# 2. APPEARANCE SETTINGS
+# 3. APPEARANCE SETTINGS
 # ==================================
 
 ctk.set_appearance_mode("light")
@@ -35,7 +36,7 @@ ctk.set_default_color_theme("green")
 
 
 # ==================================
-# 3. CREATE MAIN WINDOW
+# 4. CREATE MAIN WINDOW
 # ==================================
 
 app = ctk.CTk()
@@ -52,7 +53,7 @@ create_table()
 
 
 # ==================================
-# 4. SIDEBAR
+# 5. SIDEBAR
 # ==================================
 
 sidebar = ctk.CTkFrame(
@@ -70,18 +71,18 @@ sidebar.pack_propagate(False)
 logo = ctk.CTkLabel(
     sidebar,
     text="PharmaCare",
-    font=("Segoe UI", 35, "bold"),
+    font=("Segoe UI", 34, "bold"),
     text_color=WHITE
 )
 
-logo.pack(pady=(35, 10))
+logo.pack(pady=(35, 8))
 
 
 # Sidebar subtitle
 subtitle = ctk.CTkLabel(
     sidebar,
-    text="Pharmacy Management",
-    font=("Segoe UI", 18, "bold"),
+    text="PHARMACY MANAGEMENT",
+    font=("Segoe UI", 14, "bold"),
     text_color="#B2DFDB"
 )
 
@@ -89,7 +90,7 @@ subtitle.pack(pady=(0, 35))
 
 
 # ==================================
-# 5. MAIN CONTENT AREA
+# 6. MAIN CONTENT AREA
 # ==================================
 
 main_area = ctk.CTkFrame(
@@ -106,7 +107,7 @@ main_area.pack(
 
 
 # ==================================
-# 6. TOP NAVIGATION BAR
+# 7. TOP NAVIGATION BAR
 # ==================================
 
 topbar = ctk.CTkFrame(
@@ -124,7 +125,7 @@ topbar.pack_propagate(False)
 topbar_title = ctk.CTkLabel(
     topbar,
     text="Dashboard",
-    font=("Arial", 22, "bold"),
+    font=("Segoe UI", 25, "bold"),
     text_color=DARK_GREEN
 )
 
@@ -132,27 +133,26 @@ topbar_title.pack(side="left", padx=30)
 
 
 # Current date
-current_date = datetime.now().strftime("%B %d, %Y") + " GC"
+current_date = datetime.now().strftime("%B %d, %Y")
 
 date_label = ctk.CTkLabel(
     topbar,
     text=current_date,
-    font=("Arial", 25, "bold"),
+    font=("Segoe UI", 18, "bold"),
     text_color=DARK_GREEN
 )
 
 date_label.pack(side="right", padx=30)
 
 
-
 # ==================================
-# 7. CENTRAL PAGE CONTAINER
+# 8. CENTRAL PAGE CONTAINER
 # ==================================
 
 page_container = ctk.CTkFrame(
     main_area,
     fg_color=BACKGROUND,
-    corner_radius=2
+    corner_radius=0
 )
 
 page_container.pack(
@@ -162,21 +162,11 @@ page_container.pack(
 
 
 # ==================================
-# 8. COLORS DICTIONARY
-# ==================================
-
-colors = {
-    "background": BACKGROUND,
-    "white": WHITE,
-    "dark_text": DARK_TEXT,
-    "gray": GRAY,
-    "dark_green": DARK_GREEN
-}
-
-
-# ==================================
 # 9. CENTRAL PAGE NAVIGATION
 # ==================================
+
+current_page = None
+
 
 def show_page(page_name):
 
@@ -185,7 +175,7 @@ def show_page(page_name):
     # Update page title
     topbar_title.configure(text=page_name)
 
-    # Remove previous central page
+    # Remove previous page
     for widget in page_container.winfo_children():
         widget.destroy()
 
@@ -225,26 +215,26 @@ def show_page(page_name):
         )
 
 
-
 # ==================================
 # 10. SIDEBAR NAVIGATION BUTTONS
 # ==================================
 
 menu_items = [
-    "Dashboard",
-    "Medicines",
-    "Sales",
-    "Suppliers",
-    "Reports"
+    ("▦", "Dashboard"),
+    ("💊", "Medicines"),
+    ("🛒", "Sales"),
+    ("🚚", "Suppliers"),
+    ("📊", "Reports")
 ]
 
-for item in menu_items:
+
+for icon, item in menu_items:
 
     menu_button = ctk.CTkButton(
         sidebar,
-        text="   " + item,
-        height=43,
-        width=190,
+        text=f"   {icon}     {item}",
+        height=45,
+        width=195,
         anchor="w",
 
         fg_color=DARK_GREEN,
@@ -271,7 +261,7 @@ for item in menu_items:
 
 exit_button = ctk.CTkButton(
     sidebar,
-    text="Exit",
+    text="   ✕     Exit",
     height=43,
     width=190,
 
