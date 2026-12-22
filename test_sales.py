@@ -5,18 +5,17 @@ from medicine import get_medicines
 
 create_table()
 
-# Sell 10 units of MED001
+# process a sale of 10 units of medicine MED001
 result = make_sale("MED001", 10)
 
 print(result)
 
-# Display remaining medicine stock
+# retrieve and display the remaining medicine stock after the sale
 print("\nREMAINING MEDICINES:")
 
 for medicine in get_medicines():
     print(medicine)
-
-# Display sales records
+#dispaly the sales history
 print("\nSALES HISTORY:")
 
 for sale in get_sales():
