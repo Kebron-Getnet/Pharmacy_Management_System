@@ -88,29 +88,29 @@ Development environment
 The project is organized into separate files and modules to make the application easier to understand, maintain, and update.
 
 Pharmacy_Management_System/
-│
+
 ├── main.py
-│
+
 ├── database.py
-│
+
 ├── medicine.py
-│
+
 ├── supplier.py
-│
+
 ├── sales.py
-│
+
 ├── dashboard.py
-│
+
 ├── medicine_page.py
-│
+
 ├── supplier_page.py
-│
+
 ├── sales_page.py
-│
+
 ├── reports_page.py
-│
+
 ├── README.md
-│
+
 └── pharmacy.db
 
 Note:This is an illustrative structure based on the modules discussed in this project. Adjust the filenames and folders to match your actual GitHub repository.
