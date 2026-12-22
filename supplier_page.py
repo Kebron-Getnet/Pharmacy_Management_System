@@ -1,15 +1,11 @@
-
 import customtkinter as ctk
 from tkinter import ttk, messagebox
-
 from supplier import (
     add_supplier,
     get_suppliers,
     search_supplier,
     update_supplier,
-    delete_supplier
-)
-
+    delete_supplier)
 
 def create_supplier_page(parent):
 
@@ -19,15 +15,14 @@ def create_supplier_page(parent):
     page.grid_columnconfigure(0, weight=1)
     page.grid_rowconfigure(4, weight=1)
 
-    # Heading
+  	# createing the supplier management page heading
     title = ctk.CTkLabel(
         page,
         text="Supplier Management",
-        font=("Arial", 26, "bold")
-    )
+        font=("Arial", 26, "bold"))
     title.grid(row=0, column=0, sticky="w", pady=10)
 
-    # Form
+    # createing the form for entering supplier information
     form = ctk.CTkFrame(page)
     form.grid(row=1, column=0, sticky="ew", pady=10)
 
@@ -38,8 +33,7 @@ def create_supplier_page(parent):
         "Supplier Name",
         "Phone",
         "Email",
-        "Address"
-    ]
+        "Address"]
 
     entries = {}
 
@@ -55,20 +49,18 @@ def create_supplier_page(parent):
 
         entry = ctk.CTkEntry(
             form,
-            placeholder_text=f"Enter {field.lower()}"
-        )
+            placeholder_text=f"Enter {field.lower()}")
 
         entry.grid(
             row=row,
             column=col + 1,
             padx=10,
             pady=10,
-            sticky="ew"
-        )
+            sticky="ew")
 
         entries[field] = entry
 
-    # Clear form
+   # clear all input fields and remove the current table selection
     def clear_form():
 
         for entry in entries.values():
@@ -76,7 +68,7 @@ def create_supplier_page(parent):
 
         table.selection_remove(table.selection())
 
-    # Display suppliers
+   # retrieve and display supplier records in the table
     def display_suppliers(records=None):
 
         for item in table.get_children():
@@ -88,31 +80,28 @@ def create_supplier_page(parent):
         for supplier in records:
             table.insert("", "end", values=supplier)
 
-    # Get form information
+   # collect and validate supplier information from the form
     def get_form_data():
 
         values = {
             field: entry.get().strip()
-            for field, entry in entries.items()
-        }
+            for field, entry in entries.items()}
 
         required = [
             "Supplier ID",
             "Supplier Name",
             "Phone",
-            "Address"
-        ]
+            "Address"]
 
         if any(not values[field] for field in required):
             messagebox.showwarning(
                 "Missing Information",
-                "Please fill in all required fields."
-            )
+                "Please fill in all required fields.")
             return None
 
         return values
 
-    # Add supplier
+ # register a new supplier using the entered form information
     def add_record():
 
         values = get_form_data()
@@ -125,8 +114,7 @@ def create_supplier_page(parent):
             values["Supplier Name"],
             values["Phone"],
             values["Email"],
-            values["Address"]
-        )
+            values["Address"])
 
         if "successfully" in result:
             messagebox.showinfo("Success", result)
@@ -135,7 +123,7 @@ def create_supplier_page(parent):
         else:
             messagebox.showerror("Error", result)
 
-    # Select supplier
+   # retrieve the selected supplier details and populate the form fields
     def select_record(event):
 
         selected = table.selection()
@@ -149,7 +137,7 @@ def create_supplier_page(parent):
             entries[field].delete(0, "end")
             entries[field].insert(0, str(value))
 
-    # Update supplier
+ 	# validate and update the selected supplier information
     def update_record():
 
         values = get_form_data()
@@ -162,8 +150,7 @@ def create_supplier_page(parent):
         if not selected:
             messagebox.showwarning(
                 "Selection Required",
-                "Select a supplier first."
-            )
+                "Select a supplier first.")
             return
 
         supplier_id = table.item(selected[0], "values")[0]
@@ -171,8 +158,7 @@ def create_supplier_page(parent):
         if values["Supplier ID"] != supplier_id:
             messagebox.showwarning(
                 "Invalid ID",
-                "Supplier ID cannot be changed."
-            )
+                "Supplier ID cannot be changed.")
             return
 
         result = update_supplier(
@@ -180,15 +166,14 @@ def create_supplier_page(parent):
             values["Supplier Name"],
             values["Phone"],
             values["Email"],
-            values["Address"]
-        )
+            values["Address"])
 
         messagebox.showinfo("Result", result)
 
         display_suppliers()
         clear_form()
 
-    # Delete supplier
+   # delete the selected supplier after user confirmation
     def delete_record():
 
         selected = table.selection()
@@ -196,16 +181,14 @@ def create_supplier_page(parent):
         if not selected:
             messagebox.showwarning(
                 "Selection Required",
-                "Select a supplier first."
-            )
+                "Select a supplier first.")
             return
 
         supplier_id = table.item(selected[0], "values")[0]
 
         confirm = messagebox.askyesno(
             "Confirm Deletion",
-            f"Delete supplier {supplier_id}?"
-        )
+            f"Delete supplier {supplier_id}?")
 
         if confirm:
 
@@ -216,7 +199,7 @@ def create_supplier_page(parent):
             display_suppliers()
             clear_form()
 
-    # Search supplier
+    # search supplier records using an ID or name keyword
     def search_record():
 
         keyword = search_entry.get().strip()
@@ -232,10 +215,9 @@ def create_supplier_page(parent):
         if not records:
             messagebox.showinfo(
                 "Search Result",
-                "No matching supplier found."
-            )
+                "No matching supplier found.")
 
-    # Buttons
+   # create action buttons for supplier management operations
     buttons = ctk.CTkFrame(page, fg_color="transparent")
     buttons.grid(row=2, column=0, sticky="ew", pady=10)
 
@@ -264,16 +246,15 @@ def create_supplier_page(parent):
         command=clear_form
     ).pack(side="left", padx=5)
 
-    # Search area
+   # create the supplier search field and search controls by using entry and frame widget
     search_frame = ctk.CTkFrame(page, fg_color="transparent")
     search_frame.grid(row=3, column=0, sticky="ew", pady=5)
 
-    search_frame.grid_columnconfigure(0, weight=1)
+    search_frame.grid_co by using entry e=widgetlumnconfigure(0, weight=1)
 
     search_entry = ctk.CTkEntry(
         search_frame,
-        placeholder_text="Search supplier by ID or name..."
-    )
+        placeholder_text="Search supplier by ID or name...")
 
     search_entry.grid(row=0, column=0, sticky="ew", padx=5)
 
@@ -289,7 +270,7 @@ def create_supplier_page(parent):
         command=lambda: display_suppliers()
     ).grid(row=0, column=2, padx=5)
 
-    # Supplier table
+   # create a table to display registered supplier information
     table_frame = ctk.CTkFrame(page)
     table_frame.grid(row=4, column=0, sticky="nsew", pady=10)
 
@@ -301,14 +282,12 @@ def create_supplier_page(parent):
         "Name",
         "Phone",
         "Email",
-        "Address"
-    )
+        "Address")
 
     table = ttk.Treeview(
         table_frame,
         columns=columns,
-        show="headings"
-    )
+        show="headings")
 
     for column in columns:
         table.heading(column, text=column)
@@ -319,8 +298,7 @@ def create_supplier_page(parent):
     scrollbar = ttk.Scrollbar(
         table_frame,
         orient="vertical",
-        command=table.yview
-    )
+        command=table.yview)
 
     scrollbar.grid(row=0, column=1, sticky="ns")
 
@@ -328,7 +306,6 @@ def create_supplier_page(parent):
 
     table.bind(
         "<<TreeviewSelect>>",
-        select_record
-    )
+        select_record)
 
     display_suppliers()
