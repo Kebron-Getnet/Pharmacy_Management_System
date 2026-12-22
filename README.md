@@ -67,15 +67,21 @@ The main objectives of this project are:
 - Refresh report information.
 
 🛠️ Technologies Used
-
- Technology                      Purpose 
-Python...........................Main programming language 
-CustomTkinter ....................Modern graphical user interface 
-ttk..............................Tables and Treeview components 
-SQLite.............................Database management 
-Git.............................. Version control 
-GitHub............................Source code hosting and collaboration 
-Visual Studio Code.....................Development environment 
+ 
+Python
+Main programming language 
+CustomTkinter 
+Modern graphical user interface 
+ttk
+Tables and Treeview components 
+SQLite
+Database management 
+Git
+Version control 
+GitHub
+Source code hosting and collaboration 
+Visual Studio Code
+Development environment 
 
  📂 Project Structure
 
@@ -112,16 +118,26 @@ Note:This is an illustrative structure based on the modules discussed in this pr
  Description of Important Files
 
 File                                Responsibility 
- main.py ........................... Starts the application and manages the main window and navigation. 
-database.py........................... Handles database connections and table creation. 
-medicine.py.........................Handles medicine database operations. 
-supplier.py.........................Handles supplier database operations. 
-sales.py.........................Processes sales and retrieves sales records. 
-dashboard.py......................Displays pharmacy dashboard information. 
-medicine_page.py.................Provides the medicine management interface. 
-supplier_page.py................Provides the supplier management interface. 
-sales_page.py...................Provides the sales management interface. 
-reports_page.py....................Displays pharmacy reports and statistics. 
+ main.py 
+ Starts the application and manages the main window and navigation. 
+database.py
+Handles database connections and table creation. 
+medicine.py
+Handles medicine database operations. 
+supplier.py
+Handles supplier database operations. 
+sales.py
+Processes sales and retrieves sales records. 
+dashboard.py
+Displays pharmacy dashboard information. 
+medicine_page.py
+Provides the medicine management interface. 
+supplier_page.py
+Provides the supplier management interface. 
+sales_page.py
+Provides the sales management interface. 
+reports_page.py
+Displays pharmacy reports and statistics. 
 
 💻 System Requirements
 
