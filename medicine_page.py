@@ -53,7 +53,7 @@ def show_message(parent, title, message, message_type="info"):
         header,
         text=title,
         font=("Segoe UI", 20, "bold"),
-        text_color="#FFFFFF"
+        text_color="#000000"
     ).pack(expand=True)
 
     # Message
@@ -88,7 +88,7 @@ def show_message(parent, title, message, message_type="info"):
             width=100,
             fg_color="#159D8C",
             hover_color="#003D36",
-            text_color="white",
+            text_color="BLACK",
             command=confirm
         ).pack(side="left", padx=10)
 
@@ -98,7 +98,7 @@ def show_message(parent, title, message, message_type="info"):
             width=100,
             fg_color="#64748B",
             hover_color="#475569",
-            text_color="white",
+            text_color="BLACK",
             command=close_popup
         ).pack(side="left", padx=10)
 
@@ -110,7 +110,7 @@ def show_message(parent, title, message, message_type="info"):
             width=120,
             fg_color="#159D8C",
             hover_color="#003D36",
-            text_color="white",
+            text_color="BLACK",
             command=close_popup
         ).pack()
 
@@ -138,6 +138,7 @@ def create_medicine_page(parent):
     DARK_TEXT = "#263238"
     GRAY = "#64748B"
     RED = "#DC5656"
+    BLACK="#000000"
 
     # Main page
     page = ctk.CTkFrame(
@@ -356,7 +357,7 @@ def create_medicine_page(parent):
             # Accept dates such as 2023-4-7
             expiry = datetime.strptime(
                 values["Expiry Date"],
-                "%Y-%m-%d"
+                "%d-%m-%Y"
             ).date()
 
             # Save date in standard format
@@ -368,8 +369,8 @@ def create_medicine_page(parent):
                 page,
                 "Invalid Information",
                 "Enter a valid quantity and price.\n"
-                "Expiry date format: YYYY-MM-DD.\n"
-                "Example: 2026-04-07.",
+                "Expiry date format: DD-MM-YYYY.\n"
+                "Example: 07-04-2026.",
                 "error"
             )
 

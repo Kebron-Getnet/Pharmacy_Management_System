@@ -1,7 +1,8 @@
 
-
 import customtkinter as ctk
+from datetime import datetime
 
+# Import existing database and page functions
 from database import create_table
 
 from medicine_page import create_medicine_page
@@ -10,125 +11,224 @@ from supplier_page import create_supplier_page
 from reports_page import create_reports_page
 from dashboard import create_dashboard_page
 
-# APPEARANCE SETTINGS
+
+# ==================================
+# 1. PHARMACARE COLORS
+# ==================================
+
+DARK_GREEN = "#04574F"
+LIGHT_GREEN = "#159D8C"
+WHITE = "#FFFFFF"
+BACKGROUND = "#F3F4F6"
+DARK_TEXT = "#222222"
+GRAY="#777777"
+BLACK= "#000000"
+
+
+
+# ==================================
+# 2. APPEARANCE SETTINGS
+# ==================================
 
 ctk.set_appearance_mode("light")
 ctk.set_default_color_theme("green")
 
-# Color palette
-BG = "#E8F5E9"
-SIDEBAR = "#003D36"
-BUTTON_COLOR = "#159D8C"
-HOVER_COLOR = "#00695C"
-WHITE = "#FFFFFF"
-TEXT_COLOR = "#FFFFFF"
 
-# -------------------------------
-# MAIN APPLICATION WINDOW
-# -------------------------------
+# ==================================
+# 3. CREATE MAIN WINDOW
+# ==================================
 
 app = ctk.CTk()
 
 app.title("PharmaCare - Pharmacy Management System")
-app.geometry("1100x700")
-app.minsize(900, 600)
+app.geometry("1200x750")
+app.minsize(1000, 600)
 
-app.configure(fg_color=BG)
+app.configure(fg_color=BACKGROUND)
+
 
 # Create database tables
 create_table()
 
-# Make main window expandable
-app.grid_rowconfigure(0, weight=1)
-app.grid_columnconfigure(1, weight=1)
 
-# -------------------------------
-# SIDEBAR
-# -------------------------------
+# ==================================
+# 4. SIDEBAR
+# ==================================
 
 sidebar = ctk.CTkFrame(
     app,
     width=220,
-    corner_radius=0,
-    fg_color=SIDEBAR
+    fg_color=DARK_GREEN,
+    corner_radius=0
 )
 
-sidebar.grid(
-    row=0,
-    column=0,
-    sticky="ns"
-)
+sidebar.pack(side="left", fill="y")
+sidebar.pack_propagate(False)
 
-sidebar.grid_propagate(False)
 
-# Application logo
+# Sidebar logo
 logo = ctk.CTkLabel(
     sidebar,
     text="PharmaCare",
-    font=("Segoe UI", 25, "bold"),
+    font=("Segoe UI", 35, "bold"),
     text_color=WHITE
 )
 
-logo.pack(pady=(30, 5), padx=15)
+logo.pack(pady=(35, 10))
+
 
 # Sidebar subtitle
 subtitle = ctk.CTkLabel(
     sidebar,
     text="Pharmacy Management",
-    font=("Segoe UI", 11),
+    font=("Segoe UI", 18, "bold"),
     text_color="#B2DFDB"
 )
 
-subtitle.pack(pady=(0, 30))
+subtitle.pack(pady=(0, 35))
 
-# -------------------------------
-# MAIN CONTENT AREA
-# -------------------------------
+
+# ==================================
+# 5. MAIN CONTENT AREA
+# ==================================
 
 main_area = ctk.CTkFrame(
     app,
-    fg_color=BG,
+    fg_color=BACKGROUND,
     corner_radius=0
 )
 
-main_area.grid(
-    row=0,
-    column=1,
-    sticky="nsew",
-    padx=10,
-    pady=10
+main_area.pack(
+    side="right",
+    fill="both",
+    expand=True
 )
 
-main_area.grid_rowconfigure(0, weight=1)
-main_area.grid_columnconfigure(0, weight=1)
 
-# -------------------------------
-# PAGE NAVIGATION FUNCTION
-# -------------------------------
+# ==================================
+# 6. TOP NAVIGATION BAR
+# ==================================
+
+topbar = ctk.CTkFrame(
+    main_area,
+    height=70,
+    fg_color=WHITE,
+    corner_radius=0
+)
+
+topbar.pack(fill="x")
+topbar.pack_propagate(False)
+
+
+# Current page title
+topbar_title = ctk.CTkLabel(
+    topbar,
+    text="Dashboard",
+    font=("Arial", 22, "bold"),
+    text_color=DARK_GREEN
+)
+
+topbar_title.pack(side="left", padx=30)
+
+
+# Current date
+current_date = datetime.now().strftime("%B %d, %Y") + " GC"
+
+date_label = ctk.CTkLabel(
+    topbar,
+    text=current_date,
+    font=("Arial", 25, "bold"),
+    text_color=DARK_GREEN
+)
+
+date_label.pack(side="right", padx=30)
+
+
+
+# ==================================
+# 7. CENTRAL PAGE CONTAINER
+# ==================================
+
+page_container = ctk.CTkFrame(
+    main_area,
+    fg_color=BACKGROUND,
+    corner_radius=2
+)
+
+page_container.pack(
+    fill="both",
+    expand=True
+)
+
+
+# ==================================
+# 8. COLORS DICTIONARY
+# ==================================
+
+colors = {
+    "background": BACKGROUND,
+    "white": WHITE,
+    "dark_text": DARK_TEXT,
+    "gray": GRAY,
+    "dark_green": DARK_GREEN
+}
+
+
+# ==================================
+# 9. CENTRAL PAGE NAVIGATION
+# ==================================
 
 def show_page(page_name):
 
-    # Remove the previous page
-    for widget in main_area.winfo_children():
+    global current_page
+
+    # Update page title
+    topbar_title.configure(text=page_name)
+
+    # Remove previous central page
+    for widget in page_container.winfo_children():
         widget.destroy()
 
-    # Open the selected page
+    # Dashboard
     if page_name == "Dashboard":
-        create_dashboard_page(main_area)
 
+        current_page = create_dashboard_page(
+            page_container
+        )
+
+    # Medicines
     elif page_name == "Medicines":
-        create_medicine_page(main_area)
 
+        current_page = create_medicine_page(
+            page_container
+        )
+
+    # Sales
     elif page_name == "Sales":
-        create_sales_page(main_area)
 
+        current_page = create_sales_page(
+            page_container
+        )
+
+    # Suppliers
     elif page_name == "Suppliers":
-        create_supplier_page(main_area)
 
+        current_page = create_supplier_page(
+            page_container
+        )
+
+    # Reports
     elif page_name == "Reports":
-        create_reports_page(main_area)
 
-# SIDEBAR MENU BUTTONS
+        current_page = create_reports_page(
+            page_container
+        )
+
+
+
+# ==================================
+# 10. SIDEBAR NAVIGATION BUTTONS
+# ==================================
 
 menu_items = [
     "Dashboard",
@@ -140,39 +240,40 @@ menu_items = [
 
 for item in menu_items:
 
-    button = ctk.CTkButton(
+    menu_button = ctk.CTkButton(
         sidebar,
-        text=item,
-        height=45,
-        width=185,
-        corner_radius=10,
+        text="   " + item,
+        height=43,
+        width=190,
+        anchor="w",
 
-        fg_color=BUTTON_COLOR,
-        hover_color=HOVER_COLOR,
+        fg_color=DARK_GREEN,
+        hover_color=LIGHT_GREEN,
 
         text_color=WHITE,
         font=("Segoe UI", 14, "bold"),
 
-        anchor="w",
+        corner_radius=8,
 
         command=lambda name=item: show_page(name)
     )
 
-    button.pack(
-        padx=15,
-        pady=7
+    menu_button.pack(
+        fill="x",
+        padx=12,
+        pady=5
     )
 
 
-# EXIT BUTTON
-
+# ==================================
+# 11. EXIT BUTTON
+# ==================================
 
 exit_button = ctk.CTkButton(
     sidebar,
     text="Exit",
-    height=45,
-    width=185,
-    corner_radius=10,
+    height=43,
+    width=190,
 
     fg_color="#B83D3D",
     hover_color="#8B2020",
@@ -180,17 +281,28 @@ exit_button = ctk.CTkButton(
     text_color=WHITE,
     font=("Segoe UI", 14, "bold"),
 
+    corner_radius=8,
+
     command=app.destroy
 )
 
 exit_button.pack(
     side="bottom",
-    padx=15,
+    fill="x",
+    padx=12,
     pady=25
 )
-# START APPLICATION
+
+
+# ==================================
+# 12. DISPLAY INITIAL DASHBOARD
+# ==================================
 
 show_page("Dashboard")
 
-app.mainloop()
 
+# ==================================
+# 13. RUN APPLICATION
+# ==================================
+
+app.mainloop()
