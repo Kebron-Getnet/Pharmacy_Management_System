@@ -68,19 +68,19 @@ The main objectives of this project are:
 
 🛠️ Technologies Used
  
-Python
+Python-
 Main programming language 
-CustomTkinter 
+CustomTkinter -
 Modern graphical user interface 
-ttk
+ttk-
 Tables and Treeview components 
-SQLite
+SQLite-
 Database management 
-Git
+Git-
 Version control 
-GitHub
+GitHub-
 Source code hosting and collaboration 
-Visual Studio Code
+Visual Studio Code-
 Development environment 
 
  📂 Project Structure
