@@ -1,4 +1,4 @@
-import customtkinter as ctk
+import customtkinter as ctk  # type: ignore[import-not-found]
 from tkinter import ttk, messagebox
 from sales import make_sale, get_sales
 from medicine import get_medicines
@@ -66,7 +66,8 @@ def create_sales_page(parent):
                 "Invalid Quantity",
                 "Enter a positive whole number.")
             return
-          records = [ m for m in get_medicines()
+        records = [
+            m for m in get_medicines()
             if m[0] == med_id]
 
         if not records:

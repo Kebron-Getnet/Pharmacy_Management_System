@@ -1,38 +1,25 @@
-# Importing libraries and functions required for generating and displaying report pages.
-import customtkinter as ctk
+import customtkinter as ctk  # type: ignore[import-not-found]
 from tkinter import ttk
 from database import connect_db
 from sales import get_sales
 from datetime import date, timedelta
 
-def create_reports_page(parent):
 
- # 1.scrollabele mane page interface
-    
-     page = ctk.CTkScrollableFrame(
+def create_reports_page(parent):
+    page = ctk.CTkScrollableFrame(
         parent,
         fg_color="transparent",
         corner_radius=0)
-     page.grid(
+    page.grid(
         row=0,
         column=0,
         sticky="nsew",
         padx=15,
         pady=10)
-
     page.grid_columnconfigure(0, weight=1)
 
- # 2.report page heade rby using frame widget 
-    header = ctk.CTkFrame(
-        page,
-        fg_color="transparent")
-
-    header.grid(
-        row=0,
-        column=0,
-        sticky="ew",
-        pady=10)
-
+    header = ctk.CTkFrame(page, fg_color="transparent")
+    header.grid(row=0, column=0, sticky="ew", pady=10)
     header.grid_columnconfigure(0, weight=1)
 
     title = ctk.CTkLabel(
@@ -40,154 +27,83 @@ def create_reports_page(parent):
         text="Pharmacy Reports",
         font=("Arial", 26, "bold"),
         text_color="#04574F")
+    title.grid(row=0, column=0, sticky="w")
 
-    title.grid(
-        row=0,
-        column=0,
-        sticky="w")
-
-   # 3. statistics frame
-   
-     stats = ctk.CTkFrame(
+    stats = ctk.CTkFrame(
         page,
         fg_color="#FFFFFF",
-        corner_radius=12 )
-
-    stats.grid(
-        row=1,
-        column=0,
-        sticky="ew",
-        pady=10)
-
-    for col in range(4):
-        stats.grid_columnconfigure(col, weight=1)
+        corner_radius=12)
+    stats.grid(row=1, column=0, sticky="ew", pady=10)
+    for column in range(4):
+        stats.grid_columnconfigure(column, weight=1)
 
     medicine_label = ctk.CTkLabel(
         stats,
         text="Total Medicines\n0",
         font=("Arial", 18, "bold"),
         text_color="#04574F")
-
-    medicine_label.grid(
-        row=0, column=0,
-        padx=15, pady=20)
+    medicine_label.grid(row=0, column=0, padx=15, pady=20)
 
     stock_label = ctk.CTkLabel(
         stats,
         text="Total Stock\n0",
         font=("Arial", 18, "bold"),
         text_color="#04574F")
-
-    stock_label.grid(
-        row=0, column=1,
-        padx=15, pady=20)
+    stock_label.grid(row=0, column=1, padx=15, pady=20)
 
     sales_label = ctk.CTkLabel(
         stats,
         text="Total Revenue\n0.00 ETB",
         font=("Arial", 18, "bold"),
         text_color="#04574F")
-
-    sales_label.grid(
-        row=0, column=2,
-        padx=15, pady=20)
+    sales_label.grid(row=0, column=2, padx=15, pady=20)
 
     supplier_label = ctk.CTkLabel(
         stats,
         text="Total Suppliers\n0",
         font=("Arial", 18, "bold"),
         text_color="#04574F")
+    supplier_label.grid(row=0, column=3, padx=15, pady=20)
 
-    supplier_label.grid(
-        row=0, column=3,
-        padx=15, pady=20)
-
-   # 4. low stock medicin section 
-   
- low_title = ctk.CTkLabel(
+    low_title = ctk.CTkLabel(
         page,
         text="Low Stock Medicines (10 or fewer)",
         font=("Arial", 18, "bold"),
         text_color="#04574F")
-
-    low_title.grid(
-        row=2,
-        column=0,
-        sticky="w",
-        pady=10)
+    low_title.grid(row=2, column=0, sticky="w", pady=10)
 
     table_frame = ctk.CTkFrame(page)
-
-    table_frame.grid(
-        row=3,
-        column=0,
-        sticky="ew",
-        pady=5)
-
+    table_frame.grid(row=3, column=0, sticky="ew", pady=5)
     table_frame.grid_columnconfigure(0, weight=1)
-
     table_frame.grid_rowconfigure(0, weight=1)
 
-    columns = (
-        "Medicine ID",
-        "Medicine Name",
-        "Quantity")
-
+    columns = ("Medicine ID", "Medicine Name", "Quantity")
     table = ttk.Treeview(
         table_frame,
         columns=columns,
         show="headings",
         height=5)
-
     for column in columns:
-
         table.heading(column, text=column)
-
-        table.column(
-            column,
-            width=180,
-            anchor="center")
-
-    table.grid(
-        row=0,
-        column=0,
-        sticky="nsew")
+        table.column(column, width=180, anchor="center")
+    table.grid(row=0, column=0, sticky="nsew")
 
     low_scrollbar = ttk.Scrollbar(
         table_frame,
         orient="vertical",
         command=table.yview)
+    low_scrollbar.grid(row=0, column=1, sticky="ns")
+    table.configure(yscrollcommand=low_scrollbar.set)
 
-    low_scrollbar.grid(
-        row=0,
-        column=1,
-        sticky="ns")
-
-    table.configure(
-        yscrollcommand=low_scrollbar.set)
-
-    # 5. medicines expiry alert message appear section 
-    
     expiry_title = ctk.CTkLabel(
         page,
         text="Medicine Expiry Alerts",
         font=("Arial", 18, "bold"),
         text_color="#04574F")
-
-    expiry_title.grid(
-        row=4,
-        column=0,
-        sticky="w",
-        pady=10)
+    expiry_title.grid(row=4, column=0, sticky="w", pady=10)
 
     expiry_frame = ctk.CTkFrame(page)
-
-    expiry_frame.grid(
-        row=5,
-        column=0,
-        sticky="ew",
-        pady=5)
-
+    expiry_frame.grid(row=5, column=0, sticky="ew", pady=5)
     expiry_frame.grid_columnconfigure(0, weight=1)
 
     expiry_columns = (
@@ -196,65 +112,32 @@ def create_reports_page(parent):
         "Expiry Date",
         "Quantity",
         "Status")
-
     expiry_table = ttk.Treeview(
         expiry_frame,
         columns=expiry_columns,
         show="headings",
         height=5)
-
     for column in expiry_columns:
-
-        expiry_table.heading(
-            column,
-            text=column)
-
-        expiry_table.column(
-            column,
-            width=140,
-            anchor="center")
-
-    expiry_table.grid(
-        row=0,
-        column=0,
-        sticky="ew")
+        expiry_table.heading(column, text=column)
+        expiry_table.column(column, width=140, anchor="center")
+    expiry_table.grid(row=0, column=0, sticky="ew")
 
     expiry_scrollbar = ttk.Scrollbar(
         expiry_frame,
         orient="vertical",
         command=expiry_table.yview)
+    expiry_scrollbar.grid(row=0, column=1, sticky="ns")
+    expiry_table.configure(yscrollcommand=expiry_scrollbar.set)
 
-    expiry_scrollbar.grid(
-        row=0,
-        column=1,
-        sticky="ns")
-
-    expiry_table.configure(
-        yscrollcommand=expiry_scrollbar.set
-    )
-
-  # 6.recent sales history section by using frame and label widgt
-   
-history_title = ctk.CTkLabel(
+    history_title = ctk.CTkLabel(
         page,
         text="Recent Sales History",
         font=("Arial", 18, "bold"),
         text_color="#04574F")
-
-    history_title.grid(
-        row=6,
-        column=0,
-        sticky="w",
-        pady=10)
+    history_title.grid(row=6, column=0, sticky="w", pady=10)
 
     history_frame = ctk.CTkFrame(page)
-
-    history_frame.grid(
-        row=7,
-        column=0,
-        sticky="ew",
-        pady=5)
-
+    history_frame.grid(row=7, column=0, sticky="ew", pady=5)
     history_frame.grid_columnconfigure(0, weight=1)
 
     history_columns = (
@@ -263,93 +146,52 @@ history_title = ctk.CTkLabel(
         "Quantity",
         "Total Price",
         "Date")
-
     history = ttk.Treeview(
         history_frame,
         columns=history_columns,
         show="headings",
         height=5)
-
     for column in history_columns:
-
-        history.heading(
-            column,
-            text=column)
-
-        history.column(
-            column,
-            width=150,
-            anchor="center")
-
-    history.grid(
-        row=0,
-        column=0,
-        sticky="ew")
+        history.heading(column, text=column)
+        history.column(column, width=150, anchor="center")
+    history.grid(row=0, column=0, sticky="ew")
 
     history_scrollbar = ttk.Scrollbar(
         history_frame,
         orient="vertical",
         command=history.yview)
+    history_scrollbar.grid(row=0, column=1, sticky="ns")
+    history.configure(yscrollcommand=history_scrollbar.set)
 
-    history_scrollbar.grid(
-        row=0,
-        column=1,
-        sticky="ns")
-
-    history.configure(
-        yscrollcommand=history_scrollbar.set)
-
-  #7. refresh reports function retrieve updated statistics and refresh all report tables
-  
-  def refresh_reports():
-
-    # connect to the database and create a cursor
+    def refresh_reports():
         connection = connect_db()
         cursor = connection.cursor()
 
-         # retrieve the total number of medicines
-        cursor.execute(
-            "SELECT COUNT(*) FROM medicines")
-
+        cursor.execute("SELECT COUNT(*) FROM medicines")
         medicine_count = cursor.fetchone()[0]
 
-        # calculate the total available stock
-        cursor.execute("""
-            SELECT COALESCE(SUM(quantity), 0)
-            FROM medicines
-        """)
-
+        cursor.execute(
+            "SELECT COALESCE(SUM(quantity), 0) FROM medicines")
         total_stock = cursor.fetchone()[0]
 
-        # calculate the total sales revenue
-        cursor.execute("""
-            SELECT COALESCE(SUM(total_price), 0)
-            FROM sales
-        """)
-
+        cursor.execute(
+            "SELECT COALESCE(SUM(total_price), 0) FROM sales")
         revenue = cursor.fetchone()[0]
 
-        # count the registered suppliers
-        cursor.execute(
-            "SELECT COUNT(*) FROM suppliers")
-
+        cursor.execute("SELECT COUNT(*) FROM suppliers")
         supplier_count = cursor.fetchone()[0]
 
-       # retrieve medicines with low stock levels
         cursor.execute("""
             SELECT medicine_id, medicine_name, quantity
             FROM medicines
             WHERE quantity <= 10
             ORDER BY quantity ASC
         """)
-
         low_stock = cursor.fetchall()
 
-       # retrieve medicines that are expired or expiring within 30 days
         cutoff_date = (
             date.today() + timedelta(days=30)
         ).isoformat()
-
         cursor.execute("""
             SELECT medicine_id, medicine_name,
                    expiry_date, quantity
@@ -357,50 +199,29 @@ history_title = ctk.CTkLabel(
             WHERE expiry_date <= ?
             ORDER BY expiry_date ASC
         """, (cutoff_date,))
-
         expiry_records = cursor.fetchall()
-
         connection.close()
 
-          # update the report statistics
         medicine_label.configure(
             text=f"Total Medicines\n{medicine_count}")
-
         stock_label.configure(
             text=f"Total Stock\n{total_stock}")
-
         sales_label.configure(
             text=f"Total Revenue\n{revenue:.2f} ETB")
-
         supplier_label.configure(
             text=f"Total Suppliers\n{supplier_count}")
 
-        # Update low stock table
         for item in table.get_children():
             table.delete(item)
-
         for medicine in low_stock:
+            table.insert("", "end", values=medicine)
 
-            table.insert(
-                "",
-                "end",
-                values=medicine)
-
-         # display the updated low stock records
         for item in expiry_table.get_children():
             expiry_table.delete(item)
-
         today = date.today()
-
         for medicine in expiry_records:
-
             expiry = date.fromisoformat(medicine[2])
-
-            if expiry < today:
-                status = "EXPIRED"
-            else:
-                status = "EXPIRING SOON"
-
+            status = "EXPIRED" if expiry < today else "EXPIRING SOON"
             expiry_table.insert(
                 "",
                 "end",
@@ -411,12 +232,9 @@ history_title = ctk.CTkLabel(
                     medicine[3],
                     status))
 
-       # clear the existing sales history records
         for item in history.get_children():
             history.delete(item)
-
         for sale in get_sales()[:10]:
-
             history.insert(
                 "",
                 "end",
@@ -427,10 +245,7 @@ history_title = ctk.CTkLabel(
                     f"{sale[5]:.2f} ETB",
                     sale[6]))
 
-   
-   # create a button to reload the latest report data
-   
- refresh_button = ctk.CTkButton(
+    refresh_button = ctk.CTkButton(
         header,
         text="Refresh Reports",
         font=("Arial", 13, "bold"),
@@ -440,16 +255,12 @@ history_title = ctk.CTkLabel(
         width=150,
         height=38,
         corner_radius=8,
-        command=refresh_reports
-    )
-
+        command=refresh_reports)
     refresh_button.grid(
         row=0,
         column=1,
         sticky="e",
-        padx=5
-    )
-# load and display report data when the page opens
+        padx=5)
+
     refresh_reports()
- # return the completed report page
     return page

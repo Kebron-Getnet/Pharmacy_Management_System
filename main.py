@@ -1,4 +1,4 @@
-import customtkinter as ctk
+import customtkinter as ctk  # type: ignore[import-not-found]
 from datetime import datetime
 
 # 1. import existing function from existing file

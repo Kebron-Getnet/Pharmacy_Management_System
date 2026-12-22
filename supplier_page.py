@@ -1,4 +1,4 @@
-import customtkinter as ctk
+import customtkinter as ctk  # type: ignore[import-not-found]
 from tkinter import ttk, messagebox
 from supplier import (
     add_supplier,
@@ -125,7 +125,7 @@ def create_supplier_page(parent):
 
    # retrieve the selected supplier details and populate the form fields
     def select_record(event):
-
+        del event
         selected = table.selection()
 
         if not selected:
@@ -250,7 +250,7 @@ def create_supplier_page(parent):
     search_frame = ctk.CTkFrame(page, fg_color="transparent")
     search_frame.grid(row=3, column=0, sticky="ew", pady=5)
 
-    search_frame.grid_co by using entry e=widgetlumnconfigure(0, weight=1)
+    search_frame.grid_columnconfigure(0, weight=1)
 
     search_entry = ctk.CTkEntry(
         search_frame,

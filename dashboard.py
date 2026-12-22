@@ -1,4 +1,4 @@
-import customtkinter as ctk
+import customtkinter as ctk  # type: ignore[import-not-found]
 from database import connect_db
 from datetime import date
 
@@ -9,7 +9,6 @@ def create_dashboard_page(parent):
     LIGHT_GREEN = "#159D8C"
     WHITE = "#FFFFFF"
     BACKGROUND = "#F3F6F5"
-    DARK_TEXT = "#263238"
     GRAY = "#77817F"
     BORDER = "#E3EAE8"
 

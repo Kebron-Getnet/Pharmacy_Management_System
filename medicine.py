@@ -40,7 +40,7 @@ def get_medicines():
     return records
 
 # search for medicines by ID or name using a keyword provided
-  def search_medicine(keyword):
+def search_medicine(keyword):
 
     connection = connect_db()
     cursor = connection.cursor()

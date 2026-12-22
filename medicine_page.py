@@ -1,4 +1,4 @@
-import customtkinter as ctk
+import customtkinter as ctk  # type: ignore[import-not-found]
 from tkinter import ttk
 from datetime import datetime
 
@@ -101,8 +101,6 @@ def create_medicine_page(parent):
     DARK_TEXT = "#263238"
     GRAY = "#64748B"
     RED = "#DC5656"
-    BLACK="#000000"
-
     # creating medicine management UI attached to parent 
     page = ctk.CTkFrame(
         parent,
@@ -145,7 +143,7 @@ def create_medicine_page(parent):
         pady=10)
     form.grid_columnconfigure(
         (1, 3),
-        weight=1
+        weight=1)
     fields = [
         "Medicine ID",
         "Medicine Name",
@@ -299,6 +297,7 @@ def create_medicine_page(parent):
 
     #loading the selected medicine record into the input form
     def select_record(event):
+        del event
         selected = table.selection()
         if not selected:
             return
