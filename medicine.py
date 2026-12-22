@@ -1,8 +1,7 @@
 import sqlite3
 from database import connect_db
 
-
-# 1. ADD MEDICINE
+# register a new medicine in the database
 def add_medicine(medicine_id, name, category,
                  batch, quantity, price, expiry, supplier):
 
@@ -15,8 +14,7 @@ def add_medicine(medicine_id, name, category,
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """, (
             medicine_id, name, category, batch,
-            quantity, price, expiry, supplier
-        ))
+            quantity, price, expiry, supplier))
 
         connection.commit()
         return "Medicine added successfully!"
@@ -27,8 +25,7 @@ def add_medicine(medicine_id, name, category,
     finally:
         connection.close()
 
-
-# 2. DISPLAY ALL MEDICINES
+# retrieve all registered medicine records from the database
 def get_medicines():
 
     connection = connect_db()
@@ -42,9 +39,8 @@ def get_medicines():
 
     return records
 
-
-# 3. SEARCH MEDICINE
-def search_medicine(keyword):
+# search for medicines by ID or name using a keyword provided
+  def search_medicine(keyword):
 
     connection = connect_db()
     cursor = connection.cursor()
@@ -61,8 +57,7 @@ def search_medicine(keyword):
 
     return records
 
-
-# 4. UPDATE MEDICINE
+#update the details of an existing medicine record
 def update_medicine(medicine_id, name, category,
                     batch, quantity, price, expiry, supplier):
 
@@ -82,8 +77,7 @@ def update_medicine(medicine_id, name, category,
             WHERE medicine_id = ?
         """, (
             name, category, batch, quantity,
-            price, expiry, supplier, medicine_id
-        ))
+            price, expiry, supplier, medicine_id))
 
         connection.commit()
 
@@ -98,8 +92,7 @@ def update_medicine(medicine_id, name, category,
     finally:
         connection.close()
 
-
-# 5. DELETE MEDICINE
+# remove a medicine record from the database using its ID
 def delete_medicine(medicine_id):
 
     connection = connect_db()
