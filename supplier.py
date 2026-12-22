@@ -1,8 +1,6 @@
-
 from database import connect_db
 import sqlite3
-
-
+# register a new supplier in the database
 def add_supplier(supplier_id, name, phone, email, address):
 
     connection = connect_db()
@@ -23,7 +21,7 @@ def add_supplier(supplier_id, name, phone, email, address):
     finally:
         connection.close()
 
-
+# retrieve all registered supplier records
 def get_suppliers():
 
     connection = connect_db()
@@ -36,7 +34,7 @@ def get_suppliers():
 
     return records
 
-
+#  search suppliers by ID or name
 def search_supplier(keyword):
 
     connection = connect_db()
@@ -53,7 +51,7 @@ def search_supplier(keyword):
 
     return records
 
-
+# update existing supplier information
 def update_supplier(supplier_id, name, phone, email, address):
 
     connection = connect_db()
@@ -78,7 +76,7 @@ def update_supplier(supplier_id, name, phone, email, address):
     connection.close()
     return result
 
-
+# delete a supplier record using its ID
 def delete_supplier(supplier_id):
 
     connection = connect_db()
