@@ -165,7 +165,7 @@ for icon, item in menu_items:
         corner_radius=8,
         command=lambda name=item: show_page(name))
 
-    menu_button.pack(
+     menu_button.pack(
         fill="x",
         padx=12,
         pady=5 )
