@@ -152,7 +152,7 @@ class PharmaCareLogin:
         ctk.CTkLabel(
             p,
             text="PHARMACY MANAGEMENT SYSTEM",
-            font=("Segoe UI", 11, "bold"),
+            font=("Segoe UI", 15, "bold"),
             text_color="#BDE6DB"
         ).pack(
             anchor="w",
@@ -194,7 +194,7 @@ class PharmaCareLogin:
                 "A secure workspace for managing medicines, "
                 "stock, suppliers and daily pharmacy sales."
             ),
-            font=("Segoe UI", 13),
+            font=("Segoe UI", 15),
             text_color="#D0E7E0",
             justify="left",
             wraplength=330
