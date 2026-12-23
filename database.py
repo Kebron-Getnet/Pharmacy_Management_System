@@ -40,7 +40,7 @@ def create_table():
     """)
     connection.commit()
     connection.close()
-    print("Medicines table created successfully!")
+    print("PharmaCare opens successfully!")
 #executing the database table creation function when the file runs
 if __name__ == "__main__":
     create_table()
