@@ -517,7 +517,7 @@ def create_medicine_page(parent):
     style.configure(
         "Treeview.Heading",
         background="#003D36",
-        foreground="#000000",
+        foreground="#615a5a",
         font=("Segoe UI", 10, "bold"),
         padding=8 )
     style.map(
