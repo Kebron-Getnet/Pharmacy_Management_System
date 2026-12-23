@@ -70,16 +70,22 @@ The main objectives of this project are:
  
 Python-
 Main programming language 
+
 CustomTkinter -
 Modern graphical user interface 
+
 ttk-
 Tables and Treeview components 
+
 SQLite-
 Database management 
+
 Git-
 Version control 
+
 GitHub-
 Source code hosting and collaboration 
+
 Visual Studio Code-
 Development environment 
 
@@ -113,29 +119,37 @@ Pharmacy_Management_System/
 
 └── pharmacy.db
 
-Note:This is an illustrative structure based on the modules discussed in this project. Adjust the filenames and folders to match your actual GitHub repository.
 
  Description of Important Files
 
-File                                Responsibility 
- main.py 
- Starts the application and manages the main window and navigation. 
+Files and their responsibilites
+main.py 
+Starts the application and manages the main window and navigation. 
+
 database.py
 Handles database connections and table creation. 
+
 medicine.py
 Handles medicine database operations. 
+
 supplier.py
 Handles supplier database operations. 
+
 sales.py
 Processes sales and retrieves sales records. 
+
 dashboard.py
 Displays pharmacy dashboard information. 
+
 medicine_page.py
 Provides the medicine management interface. 
+
 supplier_page.py
 Provides the supplier management interface. 
+
 sales_page.py
 Provides the sales management interface. 
+
 reports_page.py
 Displays pharmacy reports and statistics. 
 
@@ -197,7 +211,6 @@ bash
 python main.py
 
 
-Note:If your main application file has a different name, replace `main.py` with the correct filename.
 
 🧩 Application Modules
 
@@ -246,10 +259,15 @@ The system can be tested by checking the main operations of each module.
 Module                             Testing Activities 
 
 Medicine...........................Test registration, searching, updating, and deletion. 
+
 Supplier..............................Test supplier registration, searching, updating, and deletion. 
+
 Sales..................................Test transactions, stock validation, and sales history. 
+
 Dashboard..............................Verify displayed pharmacy statistics. 
+
 Reports..................................Verify stock information, sales revenue, and expiry notifications. 
+
 Database........................................Verify that records are correctly saved and retrieved. 
 
 🚀 Future Improvements
